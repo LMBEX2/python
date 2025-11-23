@@ -3,8 +3,11 @@ import requests
 
 import tkinter as tk
 import tkinter.font as tk_font
+from dotenv import load_dotenv
+import os
 
-
+load_dotenv()
+api_key = os.getenv("APIKEY")
 
 window = tk.Tk()
 window.title('끝말잇기')
@@ -13,7 +16,6 @@ window.resizable(False,False)
 
 
 
-api_key = "09EA1F53E6FA840CBE9B59701A91DFFC"
 url = "https://stdict.korean.go.kr/api/search.do"
 
 def but_ton():
