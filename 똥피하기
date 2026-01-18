@@ -1,0 +1,65 @@
+import random
+
+import pygame
+from pygame import Rect
+
+
+# pygame setup
+pygame.init()
+screen_width = 640
+screen_height = 360
+screen = pygame.display.set_mode((screen_width,screen_height))
+clock = pygame.time.Clock()
+running = True
+
+red_color = (255,0,0)
+blue_color = (0,0,255)
+green_color = (0,255,0)
+
+resize_img = lambda img,w,h : pygame.transform.scale(img,(w,h))
+
+bg_img = pygame.image.load('bg.jpg')
+bg_img = resize_img(bg_img,screen_width,screen_height)
+bg_rect = bg_img.get_rect()
+
+
+
+
+player = [310,340]
+r1 = Rect(*player,20,20)
+c1 = red_color
+c2 = blue_color
+locs = []
+
+
+
+while running:
+    if random.choice([True,False,False]):
+    # if len(locs) <= 30:
+        locs.append([random.randint(0,620),0,20,20])
+    # poll for events
+    # pygame.QUIT event means the user clicked X to close your window
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+    keys = pygame.key.get_pressed()
+    if keys[pygame.K_LEFT] and player[0] >= 4:
+        player[0] -= 4
+    if keys[pygame.K_RIGHT] and player[0] <= 616:
+        player[0] += 4
+    r1 = Rect(*player, 20,20)
+    # fill the screen with a color to wipe away anything from last frame
+    screen.blit(bg_img,bg_rect)
+    # RENDER YOUR GAME HERE
+    for i in range(len(locs)):
+        locs[i][1] += 6
+        pygame.draw.rect(screen,c2,locs[i])
+        if r1.colliderect(locs[i]):
+            running = False
+    pygame.draw.rect(screen,c1,r1)
+    if locs and locs[0][1] > 360:
+        locs.pop(0)
+    # flip() the display to put your work on screen
+    pygame.display.flip()
+
+    clock.tick(60)  # limits FPS to 60
